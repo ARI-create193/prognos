@@ -4,11 +4,11 @@ Prognos predicts how many flights a jet engine has left before it needs repair (
 
 **Live app:** https://prognos-engine.streamlit.app/
 
-[Home page](images/home.png)
+![Home page](images/home.png)
 
-[Live Feed](images/live_feed.png)
+![Live Feed](images/live_feed.png)
 
-[3D Engine](images/engine_3d.png)
+![3D Engine](images/engine_3d.png)
 
 ## Highlights
 
