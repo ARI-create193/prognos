@@ -2,6 +2,14 @@
 
 Prognos predicts how many flights a jet engine has left before it needs repair (its Remaining Useful Life, or RUL), using NASA's C-MAPSS turbofan data.
 
+**Live app:** https://prognos-engine.streamlit.app/
+
+[Home page](images/home.png)
+
+[Live Feed](images/live_feed.png)
+
+[3D Engine](images/engine_3d.png)
+
 ## Highlights
 
 - 7 models compared, from Linear Regression to a Transformer ensemble
