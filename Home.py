@@ -144,10 +144,11 @@ if st.button("▶ Play"):
 st.divider()
 st.subheader("How good is Prognos?")
 
-r1, r2, r3 = st.columns(3)
+r1, r2, r3, r4 = st.columns(4)
 r1.metric("Average error", "13.9 flights")
 r2.metric("Real answer inside the range", "92%")
 r3.metric("Cost saved vs fixed schedule", "42%")
+r4.metric("Error in the last 30 flights", "4.7 flights")
 
 scores = pd.DataFrame({
     "Model": ["Linear Regression", "Random Forest", "LightGBM", "CNN",
@@ -164,3 +165,18 @@ compare = alt.Chart(scores).mark_bar().encode(
 st.altair_chart(compare, use_container_width=True)
 st.caption("Error is RMSE on NASA's 100 FD001 test engines. Savings use example "
            "costs, tested on 20 validation engines.")
+
+st.subheader("Where is Prognos strongest?")
+zones = pd.DataFrame({
+    "Zone": ["Danger (0-30 left)", "Middle (31-80 left)", "Healthy (81+ left)"],
+    "Error": [4.65, 20.02, 14.02],
+})
+zone_chart = alt.Chart(zones).mark_bar().encode(
+    x=alt.X("Error", title="Test error in flights (smaller is better)"),
+    y=alt.Y("Zone", sort=None, title=None),
+    color=alt.condition(alt.datum.Error < 10,
+                        alt.value("#FF8C42"), alt.value("#5B6B7F")),
+)
+st.altair_chart(zone_chart, use_container_width=True)
+st.caption("Prognos is most accurate close to failure. Tested on 25, 20 and 55 engines, "
+           "with flights left capped at 125.")
