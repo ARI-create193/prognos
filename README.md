@@ -16,6 +16,7 @@ Prognos predicts how many flights a jet engine has left before it needs repair (
 
 - 7 models compared, from Linear Regression to a Transformer ensemble
 - Best test error: 13.92 flights (RMSE) on FD001, 33% lower than Linear Regression
+- Most accurate when it matters: 4.65 flights error on engines with 30 or fewer flights left
 - Tested on all 4 NASA datasets (FD001 to FD004)
 - Every prediction has a range of ±23 flights, which held the true answer 92% of the time
 - Repair rule cut cost by 42% in a simulation
@@ -53,6 +54,16 @@ C-MAPSS is a NASA simulation of jet engines that run until they fail.
 | **Ensemble** | **13.92** |
 
 RMSE is the typical size of the mistake. Lower is better.
+
+## Results: by zone (FD001 ensemble)
+
+| Zone | Engines | Test RMSE (flights) |
+|---|---|---|
+| **Danger (0 to 30 flights left)** | 25 | **4.65** |
+| Middle (31 to 80) | 20 | 20.02 |
+| Healthy (81 or more) | 55 | 14.02 |
+
+Prognos is most accurate close to failure and weakest in the middle, where wear is only starting to show. Run `python check_danger.py` to get these numbers.
 
 ## Results: compared with research papers
 
